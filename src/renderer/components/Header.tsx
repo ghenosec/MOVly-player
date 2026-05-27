@@ -8,12 +8,12 @@ interface HeaderProps {
 
 export function Header({ statusLabel, onSelectVideo }: HeaderProps): JSX.Element {
   return (
-    <header className="flex h-16 shrink-0 items-center justify-between border-b border-white/10 bg-black/35 px-5 backdrop-blur">
+    <header className="flex h-16 shrink-0 items-center justify-between border-b border-movly-border/70 bg-movly-bg/80 px-5 backdrop-blur">
       <div className="flex items-center gap-3">
         <img
           src={movlyIcon}
           alt=""
-          className="h-10 w-10 rounded shadow-lg shadow-movly-accent/15"
+          className="h-10 w-10 rounded shadow-lg shadow-movly-violet/25"
           draggable={false}
         />
         <div>
@@ -25,7 +25,7 @@ export function Header({ statusLabel, onSelectVideo }: HeaderProps): JSX.Element
       <button
         type="button"
         onClick={onSelectVideo}
-        className="inline-flex h-10 items-center gap-2 rounded bg-white px-4 text-sm font-semibold text-slate-950 transition hover:bg-movly-accent focus:outline-none focus:ring-2 focus:ring-movly-accent focus:ring-offset-2 focus:ring-offset-movly-bg"
+        className="inline-flex h-10 items-center gap-2 rounded bg-movly-accent px-4 text-sm font-semibold text-movly-bg transition hover:bg-movly-accent-hover focus:outline-none focus:ring-2 focus:ring-movly-accent focus:ring-offset-2 focus:ring-offset-movly-bg"
       >
         <FolderOpen className="h-4 w-4" aria-hidden="true" />
         Selecionar video
