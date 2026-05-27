@@ -94,7 +94,7 @@ export function VideoPlayer({
         )}
       </div>
 
-      <div className="shrink-0 border-t border-white/10 bg-black px-5 pb-5 pt-4">
+      <div className="shrink-0 border-t border-movly-border/70 bg-movly-bg px-5 pb-5 pt-4">
         <div className="mb-4 flex items-center justify-between gap-4">
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-white">{state.fileName}</p>
@@ -109,7 +109,7 @@ export function VideoPlayer({
           <button
             type="button"
             onClick={onFullscreen}
-            className="grid h-10 w-10 shrink-0 place-items-center rounded border border-white/10 bg-white/10 text-white transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-movly-accent"
+            className="grid h-10 w-10 shrink-0 place-items-center rounded border border-movly-border/70 bg-movly-blue/10 text-white transition hover:bg-movly-blue/20 focus:outline-none focus:ring-2 focus:ring-movly-accent"
             title="Tela cheia"
             aria-label="Tela cheia"
           >
@@ -136,7 +136,7 @@ export function VideoPlayer({
               <button
                 type="button"
                 onClick={onTogglePlay}
-                className="grid h-12 w-12 place-items-center rounded bg-movly-accent text-slate-950 transition hover:bg-[#7ce3d0] focus:outline-none focus:ring-2 focus:ring-movly-accent focus:ring-offset-2 focus:ring-offset-black"
+                className="grid h-12 w-12 place-items-center rounded bg-movly-accent text-movly-bg transition hover:bg-movly-accent-hover focus:outline-none focus:ring-2 focus:ring-movly-accent focus:ring-offset-2 focus:ring-offset-movly-bg"
                 title={state.isPlaying ? 'Pausar' : 'Reproduzir'}
                 aria-label={state.isPlaying ? 'Pausar' : 'Reproduzir'}
               >
@@ -172,8 +172,8 @@ export function VideoPlayer({
                   className={[
                     'h-9 min-w-12 rounded border px-3 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-movly-accent',
                     state.speed === speed
-                      ? 'border-movly-accent bg-movly-accent text-slate-950'
-                      : 'border-white/10 bg-white/10 text-slate-200 hover:bg-white/20'
+                      ? 'border-movly-accent bg-movly-accent text-movly-bg'
+                      : 'border-movly-border/70 bg-movly-blue/10 text-slate-200 hover:bg-movly-blue/20'
                   ].join(' ')}
                 >
                   {speed}x
