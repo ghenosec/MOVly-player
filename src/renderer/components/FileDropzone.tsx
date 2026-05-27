@@ -45,10 +45,10 @@ export function FileDropzone({
           'flex min-h-[360px] w-full max-w-3xl flex-col items-center justify-center border border-dashed p-8 text-center transition',
           isDragging
             ? 'border-movly-accent bg-movly-accent/10'
-            : 'border-white/15 bg-white/[0.03]'
+            : 'border-movly-border/70 bg-movly-panel/45'
         ].join(' ')}
       >
-        <div className="grid h-20 w-20 place-items-center rounded bg-white/8 text-movly-accent">
+        <div className="grid h-20 w-20 place-items-center rounded bg-movly-blue/15 text-movly-accent">
           <FileVideo className="h-10 w-10" aria-hidden="true" />
         </div>
         <h2 className="mt-6 text-2xl font-semibold text-white">Abra um video do iPhone</h2>
@@ -58,7 +58,7 @@ export function FileDropzone({
         <button
           type="button"
           onClick={onSelectVideo}
-          className="mt-8 inline-flex h-12 items-center gap-3 rounded bg-movly-accent px-6 text-base font-semibold text-slate-950 transition hover:bg-[#7ce3d0] focus:outline-none focus:ring-2 focus:ring-movly-accent focus:ring-offset-2 focus:ring-offset-movly-bg"
+          className="mt-8 inline-flex h-12 items-center gap-3 rounded bg-movly-accent px-6 text-base font-semibold text-movly-bg transition hover:bg-movly-accent-hover focus:outline-none focus:ring-2 focus:ring-movly-accent focus:ring-offset-2 focus:ring-offset-movly-bg"
         >
           <Upload className="h-5 w-5" aria-hidden="true" />
           Selecionar video
