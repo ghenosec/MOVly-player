@@ -9,11 +9,14 @@ const config: Config = {
       },
       colors: {
         movly: {
-          bg: '#080b10',
-          panel: '#111722',
-          border: '#263142',
-          accent: '#55d6be',
-          warm: '#f7b267'
+          bg: 'rgb(var(--movly-bg) / <alpha-value>)',
+          panel: 'rgb(var(--movly-panel) / <alpha-value>)',
+          border: 'rgb(var(--movly-border) / <alpha-value>)',
+          accent: 'rgb(var(--movly-accent) / <alpha-value>)',
+          'accent-hover': 'rgb(var(--movly-accent-hover) / <alpha-value>)',
+          blue: 'rgb(var(--movly-blue) / <alpha-value>)',
+          violet: 'rgb(var(--movly-violet) / <alpha-value>)',
+          warm: 'rgb(var(--movly-warm) / <alpha-value>)'
         }
       }
     }

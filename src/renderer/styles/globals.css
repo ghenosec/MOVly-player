@@ -2,6 +2,17 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --movly-bg: 3 7 19;
+  --movly-panel: 8 16 34;
+  --movly-border: 39 61 104;
+  --movly-accent: 29 234 244;
+  --movly-accent-hover: 96 255 224;
+  --movly-blue: 42 140 254;
+  --movly-violet: 192 144 255;
+  --movly-warm: 242 184 249;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -15,7 +26,7 @@ body,
 
 body {
   overflow: hidden;
-  background: #080b10;
+  background: rgb(var(--movly-bg));
   font-family: Inter, Segoe UI, system-ui, sans-serif;
 }
 
@@ -28,23 +39,23 @@ button {
   cursor: pointer;
   appearance: none;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.18);
-  accent-color: #55d6be;
+  background: rgb(var(--movly-blue) / 0.22);
+  accent-color: rgb(var(--movly-accent));
 }
 
 .range::-webkit-slider-thumb {
   width: 16px;
   height: 16px;
   appearance: none;
-  border: 2px solid #080b10;
+  border: 2px solid rgb(var(--movly-bg));
   border-radius: 999px;
-  background: #55d6be;
+  background: rgb(var(--movly-accent));
 }
 
 .range::-moz-range-thumb {
   width: 16px;
   height: 16px;
-  border: 2px solid #080b10;
+  border: 2px solid rgb(var(--movly-bg));
   border-radius: 999px;
-  background: #55d6be;
+  background: rgb(var(--movly-accent));
 }
