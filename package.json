@@ -1,0 +1,113 @@
+{
+  "name": "movly-player",
+  "version": "0.1.0",
+  "description": "MOVly Player",
+  "author": "Ghenosec",
+  "private": true,
+  "main": "out/main/main.js",
+  "scripts": {
+    "prepare:binaries": "node scripts/prepare-binaries.mjs",
+    "dev": "npm run prepare:binaries && electron-vite dev",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.node.json && tsc --noEmit -p tsconfig.web.json",
+    "build": "npm run typecheck && electron-vite build",
+    "dist": "npm run prepare:binaries && npm run build && electron-builder --win --x64"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.10",
+    "@types/react": "^18.3.17",
+    "@types/react-dom": "^18.3.5",
+    "@vitejs/plugin-react": "^4.3.4",
+    "7zip-bin": "^5.2.0",
+    "autoprefixer": "^10.4.20",
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8",
+    "electron-vite": "^2.3.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vitest": "^2.1.8"
+  },
+  "build": {
+    "appId": "com.movly.player",
+    "productName": "MOVly Player",
+    "directories": {
+      "output": "release"
+    },
+    "icon": "build/icon.ico",
+    "files": [
+      "out/**/*",
+      "build/icon.ico",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "resources/bin",
+        "to": "bin",
+        "filter": [
+          "mpv/*.dll",
+          "mpv/*.exe",
+          "mpv/mpv/**",
+          "ffmpeg/ffmpeg.exe",
+          "!mpv/doc/**",
+          "!mpv/installer/**",
+          "!mpv/*.bat",
+          "!mpv/*.com"
+        ]
+      },
+      {
+        "from": "build/icon.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}.${ext}"
+    },
+    "nsis": {
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "uninstallDisplayName": "MOVly Player",
+      "shortcutName": "MOVly Player"
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "mov",
+          "mp4",
+          "m4v",
+          "hevc",
+          "h265",
+          "mkv",
+          "avi",
+          "heic",
+          "heif"
+        ],
+        "name": "MOVly Player",
+        "description": "MOVly Player",
+        "icon": "build/icon.ico",
+        "role": "Viewer"
+      }
+    ]
+  }
+}
