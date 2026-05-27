@@ -128,7 +128,7 @@ export default function App(): JSX.Element {
       <Header statusLabel={label} onSelectVideo={selectVideo} />
 
       {notice && (
-        <div className="border-b border-movly-warm/30 bg-movly-warm/10 px-5 py-3 text-sm text-amber-100">
+        <div className="border-b border-movly-warm/30 bg-movly-warm/10 px-5 py-3 text-sm text-movly-warm">
           {notice}
         </div>
       )}
